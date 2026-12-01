@@ -21,11 +21,11 @@ def derive_shared_key(
 
 
 def generate_safety_number(my_pk_bytes: bytes, peer_pk_bytes: bytes) -> str:
-    """Generates a deterministic 6-digit WhatsApp-style safety number."""
+    """Generates a deterministic 12-digit WhatsApp-style safety number. (Preventing MITM attacks)"""
     combined = b"".join(sorted([bytes(my_pk_bytes), bytes(peer_pk_bytes)]))
     digest = hashlib.sha256(combined).hexdigest()
-    safety_code = str(int(digest[:8], 16) % 1000000).zfill(6)
-    return f"{safety_code[:3]}-{safety_code[3:]}"
+    safety_code = str(int(digest[:16], 16) % 10**12).zfill(12)
+    return f"{safety_code[:4]}-{safety_code[4:8]}-{safety_code[8:]}"
 
 class XChaCha20Cipher:
 
