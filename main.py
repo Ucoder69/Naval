@@ -1,4 +1,4 @@
-from backend.server import server
+from backend.server import NavalServer
 from backend.client import client
 from backend.config import set_username, get_username
 
@@ -8,7 +8,7 @@ def main():
         print("Press:\n1. Host\n2. Connect\n3. Rename")
         choice=int(input("Enter the what you want to do: "))
         if choice==1:
-            server(get_username())
+            NavalServer(get_username()).start()
         elif choice==2:
             client(get_username())
         elif choice==3:
@@ -21,7 +21,7 @@ def main():
         if choice==1:
             username=input("Enter your username: ").strip()
             set_username(username)
-            server(username)
+            NavalServer(username).start()
         else:
             username=input("Enter your username: ").strip()
             set_username(username)
