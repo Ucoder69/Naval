@@ -10,7 +10,7 @@ def main():
         if choice==1:
             NavalServer(get_username()).start()
         elif choice==2:
-            client(get_username())
+            NavalClient(get_username()).run()
         elif choice==3:
             new_username=input("Enter your NEW username")
             set_username(new_username)
@@ -25,7 +25,7 @@ def main():
         else:
             username=input("Enter your username: ").strip()
             set_username(username)
-            client(username)
+            NavalClient(username).run()
             
 if __name__=="__main__":
     main()
