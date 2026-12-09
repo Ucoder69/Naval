@@ -29,8 +29,26 @@ pip install -r requirements.txt
 python main.py
 ```
 ---
+## Chat Commands
+ ```
+|Command                - Description|
+/quit                   - Ends chats with the host/client
+/send [file_address]    - Start transfer of files to the sendee
+/mode [status/modes]    - "/mode status" returns current status of the transfer chunk size and queue.
+                        If followed by "/mode modes" changes mode manually to specified mode. Below are supported modes:
+
+|Mode     - Chunk size(MB) - Queue|
+balanced  - 2              - 32
+normal*   - 3              - 32
+turbo     - 4              - 64
+turbo+    - 8              - 128
+
+* This mode is exclusive to /mode function and cannot be picked up from auto-tune.
+ ```
+
+---
 ## Disclaimer
 
-Naval `v0.9` is currently in **Active** development. While it uses standard cryptographic primitives via PyNaCl (libsodium), always verify safety numbers before transmitting sensitive data on untrusted networks. Automated identity verification is currently in the works for `v1.0`.
+Naval `v0.9` is currently in **Active** development. While it uses standard cryptographic primitives via PyNaCl (libsodium), always verify safety numbers before transmitting sensitive data on untrusted networks. Known-peer key storage (TOFU / pinning) is currently in the works for `v1.0`.
 
 ---
