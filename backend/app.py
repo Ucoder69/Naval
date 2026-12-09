@@ -20,6 +20,7 @@ TUNER = Tuner()
 recv_ready = threading.Event()
 ready_event = threading.Event()
 send_queue = Queue(maxsize=64)
+MAX_PUBBKEY_FRAMES=5
 
 # ── Socket lock — prevents two threads writing simultaneously ─────────────────
 _send_lock = threading.Lock()
@@ -49,7 +50,7 @@ def handshake_auth(conn) -> tuple[bytes, str]:
 
     # 2. Read peer public key
     peer_pk_bytes = None
-    while not peer_pk_bytes:
+    for _ in range(MAX_PUBBKEY_FRAMES):
         header = transport.read_exactly(conn, 5)
         l = protocol.d_length(header[1:5])
         payload = transport.read_exactly(conn, l).decode("utf-8")
@@ -62,10 +63,10 @@ def handshake_auth(conn) -> tuple[bytes, str]:
     safety_code = en.generate_safety_number(my_pk_bytes, peer_pk_bytes)
 
     # 4. Exchange encrypted AUTH tokens to test key integrity
-    auth_token = b"VERIFY_KEY_INTEGRITY_OK"
+    AUTH_TOKEN = b"VERIFY_KEY_INTEGRITY_OK"
 
     # Send encrypted ping
-    encrypted_ping = en.encrypt_msg(shared_key, auth_token)
+    encrypted_ping = en.encrypt_msg(shared_key, AUTH_TOKEN)
     send_frame(conn, "Text", encrypted_ping)
 
     # Receive peer encrypted ping
@@ -75,7 +76,7 @@ def handshake_auth(conn) -> tuple[bytes, str]:
 
     # 5. Validate decryption and payload match
     decrypted_token = en.decrypt_msg(shared_key, peer_payload)
-    if decrypted_token != auth_token:
+    if decrypted_token != AUTH_TOKEN:
         raise ValueError("Handshake token mismatch!")
 
     return shared_key, safety_code
