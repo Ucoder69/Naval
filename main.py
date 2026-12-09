@@ -1,5 +1,5 @@
 from backend.server import NavalServer
-from backend.client import client
+from backend.client import NavalClient
 from backend.config import set_username, get_username
 
 def main():
