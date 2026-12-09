@@ -35,13 +35,14 @@ python main.py
 /quit                   - Ends chats with the host/client
 /send [file_address]    - Start transfer of files to the sendee
 /mode [status/modes]    - "/mode status" returns current status of the transfer chunk size and queue.
-                        If followed by "/mode modes" changes mode manually to specified mode. Below are supported modes:
+                           If followed by "/mode modes" changes mode manually to specified mode.
+                           Below are supported modes:
 
-|Mode     - Chunk size(MB) - Queue|
-balanced  - 2              - 32
-normal*   - 3              - 32
-turbo     - 4              - 64
-turbo+    - 8              - 128
+|Mode     - Chunk size(MB) - Queue - Description|
+balanced  - 2              - 32    - Default balanced throughput
+normal*   - 3              - 32    - High throughput for constrained local links
+turbo     - 4              - 64    - Higher throughput for fast local links
+turbo+    - 8              - 128   - Maximum throughput for high-speed transfers
 
 * This mode is exclusive to /mode function and cannot be picked up from auto-tune.
  ```
