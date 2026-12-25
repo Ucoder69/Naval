@@ -1,2 +1,4 @@
 pynacl>=1.6.2
-zeroconf>=0.154.0
+PyQt6>=6.12.2
+pyqt6_sip>=13.13.0
+zeroconf>=0.154.1
