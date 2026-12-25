@@ -26,7 +26,7 @@ cd Naval
 pip install -r requirements.txt
 
 # 3. Launch Naval
-python main.py
+python main_cli.py
 ```
 ---
 ## Chat Commands
