@@ -3,7 +3,7 @@
 **Naval** `v0.9` is a lightweight, terminal-based E2EE LAN chat application built for developers, sysadmins, and privacy enthusiasts who need a dark, zero-cloud local communication channel. By keeping the interface in the terminal and traffic strictly on your local network, Naval provides a fast, zero-bloat alternative to conventional messaging apps.
 
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)
-![Encryption](https://img.shields.io/badge/Crypto-Curve25519%20%2B%20XChaCha20-238636?style=flat-square)
+![Encryption](https://img.shields.io/badge/Crypto-Curve25519%20%2B%20XChaCha20Poly1305-238636?style=flat-square)
 ![Network](https://img.shields.io/badge/Discovery-mDNS%20LAN-0077B5?style=flat-square)
 
 ---
